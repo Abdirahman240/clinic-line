@@ -7,7 +7,9 @@ import hmac
 import os
 import secrets
 import socket
+import threading
 import time
+import webbrowser
 from functools import wraps
 from pathlib import Path
 
@@ -201,4 +203,7 @@ if __name__ == "__main__":
 
   Made-up patients only. Press Ctrl+C to stop.
 """, flush=True)
+    if os.environ.get("OPEN_BROWSER"):  # set by start.bat and start.sh
+        for wait, page in ((1.5, "/"), (2.5, "/staff")):
+            threading.Timer(wait, webbrowser.open, [f"http://localhost:{PORT}{page}"]).start()
     app.run(host="0.0.0.0", port=PORT, threaded=True)
