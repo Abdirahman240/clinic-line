@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Number {{ view.number }}{% endblock %}
+{% block body %}
+<body class="phone" data-state="waiting">
+<header class="ticket">
+  <span>Number <strong>{{ view.number }}</strong></span>
+  <span id="fresh">Up to date</span>
+</header>
+<main>
+  <h1 id="headline" aria-live="polite" aria-atomic="true"></h1>
+  <div id="chairs" class="chairs" aria-hidden="true"></div>
+  <p id="detail" class="lead"></p>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <button id="main-button" class="main" hidden></button>
+  <a id="again" class="button main" href="{{ url_for('welcome') }}" hidden>Take a new number</a>
+  <button id="leave" class="quiet" hidden>Leave the line</button>
+</main>
+{% include "safety.html" %}
+<script type="application/json" id="first-view">{{ view|tojson }}</script>
+<script>window.TICKET_API = {{ ('/api/t/' ~ token)|tojson }};</script>
+<script src="{{ url_for('static', filename='patient.js') }}"></script>
+</body>
+{% endblock %}

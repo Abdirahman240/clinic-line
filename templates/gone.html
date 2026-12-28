@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Number not found{% endblock %}
+{% block body %}
+<body class="phone" data-state="waiting">
+<main>
+  <h1>This number is no longer in use</h1>
+  <p class="lead">The line was started again. If you're still waiting, tell the desk or take a new number.</p>
+  <a class="button main" href="{{ url_for('welcome') }}">Take a new number</a>
+</main>
+{% include "safety.html" %}
+</body>
+{% endblock %}

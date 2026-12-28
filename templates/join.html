@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Join the line{% endblock %}
+{% block body %}
+<body class="phone" data-state="waiting">
+<main>
+  <h1>{% if waiting == 0 %}Nobody is waiting{% elif waiting == 1 %}1 person is waiting{% else %}{{ waiting }} people are waiting{% endif %}</h1>
+  <p class="lead">Take a number and you can see your place in line on this phone. If you need to step out, we save your place.</p>
+  {% if problem %}<p class="problem" role="alert">{{ problem }}</p>{% endif %}
+  <form method="post" action="{{ url_for('join') }}"><button class="main">Join the line</button></form>
+  <p class="small">You don't need to give your name. This is a demo, so don't use it for a real visit.</p>
+</main>
+{% include "safety.html" %}
+</body>
+{% endblock %}

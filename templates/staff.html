@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Staff screen{% endblock %}
+{% block body %}
+<body class="staff">
+<header class="bar">
+  <h1 id="count">Waiting line</h1>
+  <nav><a href="{{ url_for('sign') }}" target="_blank" rel="noopener">QR sign</a><span id="fresh" class="fresh">Up to date</span></nav>
+</header>
+
+<section class="next" aria-label="Call the next person">
+  <fieldset><legend>Send to</legend><div id="rooms" class="rooms"></div></fieldset>
+  <button id="call-next" class="call">Call next</button>
+</section>
+<p id="notice" class="notice" role="status"></p>
+
+<div class="columns">
+  <div>
+    <section><h2>Called</h2><ul id="called" class="rows"></ul></section>
+    <section><h2>Waiting</h2><ul id="waiting" class="rows"></ul></section>
+  </div>
+  <aside>
+    <section><h2>Texts we would send</h2><p class="hint">This version only shows them. Nothing is sent.</p><ul id="messages" class="texts"></ul></section>
+    <section><h2>Just finished</h2><ul id="finished" class="rows slim"></ul></section>
+    <section class="tools">
+      <button id="add">Add someone without a phone</button>
+      <button id="demo">Add 5 made-up patients</button>
+      <button id="reset" class="danger">Clear the line</button>
+    </section>
+  </aside>
+</div>
+<script src="{{ url_for('static', filename='staff.js') }}"></script>
+</body>
+{% endblock %}

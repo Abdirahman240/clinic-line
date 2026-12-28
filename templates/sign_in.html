@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Staff sign in{% endblock %}
+{% block body %}
+<body class="phone" data-state="waiting">
+<main>
+  <h1>Staff sign in</h1>
+  <form method="post">
+    <label for="pin">Staff PIN</label>
+    <input id="pin" name="pin" inputmode="numeric" autocomplete="off" required autofocus {% if problem %}aria-describedby="pin-problem"{% endif %}>
+    {% if problem %}<p id="pin-problem" class="problem" role="alert">{{ problem }}</p>{% endif %}
+    <button class="main">Open the staff screen</button>
+  </form>
+</main>
+</body>
+{% endblock %}

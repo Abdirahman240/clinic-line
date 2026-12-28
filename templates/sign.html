@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}QR sign{% endblock %}
+{% block body %}
+<body class="sign">
+<main>
+  <h1>Scan to join the line</h1>
+  <p>See your place on your phone. Step out without losing it.</p>
+  <div class="qr" role="img" aria-label="QR code that opens {{ address }}">{{ qr|safe }}</div>
+  <p class="address">{{ address }}</p>
+  <p>No phone? Ask at the desk for a paper number.</p>
+  <button class="no-print" onclick="print()">Print this sign</button>
+</main>
+</body>
+{% endblock %}
