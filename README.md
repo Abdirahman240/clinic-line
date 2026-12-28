@@ -19,7 +19,11 @@ Python, Flask, SQLite, JavaScript, pytest
 
 ## Run it
 
+You need Python 3.10 or newer and Git.
+
 ```
+git clone https://github.com/Abdirahman240/clinic-line
+cd clinic-line
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python app.py
